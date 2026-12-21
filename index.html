@@ -9,9 +9,9 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Thiệp cưới Lệ Sương &amp; Trung Tín">
 <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui. Hôn lễ 09:30 Thứ Bảy 02.01.2027 tại Thánh đường Giáo xứ Hoàng Châu.">
-<meta property="og:url" content="https://quyngoc2k4.github.io/lesuong-trungtin/">
-<meta property="og:image" content="https://quyngoc2k4.github.io/lesuong-trungtin/img/og.jpg">
-<meta property="og:image:secure_url" content="https://quyngoc2k4.github.io/lesuong-trungtin/img/og.jpg">
+<meta property="og:url" content="https://lesuong-trungtin.vercel.app/">
+<meta property="og:image" content="https://lesuong-trungtin.vercel.app/img/og.jpg">
+<meta property="og:image:secure_url" content="https://lesuong-trungtin.vercel.app/img/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -522,10 +522,10 @@ var ring=$('ring'),R=Math.round(70/Math.tan(Math.PI/N))+18,rot=0,vel=0,drag=fals
 for(i=1;i<=N;i++)(function(k,n){
   var b=document.createElement('button');b.setAttribute('aria-label','Xem ảnh '+n);
   b.style.transform='rotateY('+(k*360/N)+'deg) translateZ('+R+'px)';
-  b.innerHTML='<img src="img/t'+n+'.jpg" alt="" loading="lazy">';
+  b.innerHTML='<img src="img/t'+n+'.jpg" alt="" decoding="async">';
   b.addEventListener('click',function(){if(moved<6)openLb(k)});ring.appendChild(b);
   var g=document.createElement('button');g.setAttribute('aria-label','Xem ảnh '+n);
-  g.innerHTML='<img src="img/'+(k===0?'p':'t')+n+'.jpg" alt="" loading="lazy">';g.addEventListener('click',function(){openLb(k)});$('grid').appendChild(g);
+  g.innerHTML='<img src="img/'+(k===0?'p':'t')+n+'.jpg" alt="" decoding="async">';g.addEventListener('click',function(){openLb(k)});$('grid').appendChild(g);
 })(i-1,i);
 var rw=$('ringwrap');
 rw.addEventListener('pointerdown',function(e){drag=true;moved=0;lastX=e.clientX;vel=0});
