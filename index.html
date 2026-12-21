@@ -501,7 +501,7 @@ $('seal').addEventListener('click',openEnv);$('ff').addEventListener('click',ope
 var pgs=[].slice.call(document.querySelectorAll('.pg'));
 function reveal(){
   if(!('IntersectionObserver' in window)){pgs.forEach(function(p){p.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -12% 0px'});
   pgs.forEach(function(p){io.observe(p)});
 }
 
