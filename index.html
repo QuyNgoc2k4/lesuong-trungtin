@@ -172,9 +172,10 @@ main{max-width:460px;margin:0 auto;padding:18px 14px 90px;perspective:1200px}
 /* đếm ngược */
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 16px;perspective:600px}
 .cell{background:#fff;border-radius:6px;padding:14px 0 10px;box-shadow:0 6px 16px rgba(90,55,45,.1);border:1px solid rgba(184,151,90,.3)}
-.cell b{display:block;font-size:32px;font-weight:500;line-height:1;color:var(--rose-d)}
-.cell b.flip{animation:flip .5s ease}
-@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.cell{overflow:hidden;contain:layout paint}
+.cell b{display:block;font-size:32px;font-weight:500;line-height:1;color:var(--rose-d);font-variant-numeric:tabular-nums lining-nums;min-width:2ch;margin:0 auto;will-change:transform,opacity}
+.cell b.flip{animation:tickIn .38s cubic-bezier(.2,.7,.3,1)}
+@keyframes tickIn{0%{transform:translateY(-35%);opacity:.35}100%{transform:none;opacity:1}}
 .cell span{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
 
 /* album */
@@ -434,7 +435,7 @@ main{max-width:460px;margin:0 auto;padding:18px 14px 90px;perspective:1200px}
 
 <div id="autopill">♪ Tự lướt theo nhạc · chạm để dừng</div>
 <button id="disc" aria-label="Bật/tắt nhạc nền"><span class="off"></span></button>
-<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="music" src="music.mp3?v=2" loop preload="auto"></audio>
 
 <script src="config.js"></script>
 <script>
@@ -514,7 +515,8 @@ function tick(){
   for(var k in v){var el=$('cd-'+k),t=k==='d'?String(v[k]):pad(v[k]);if(last[k]!==t){el.textContent=t;if(last[k]!==undefined&&!reduce){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}last[k]=t}}
   if(d===0)$('cd-note').textContent='Hôm nay là ngày vui của chúng tôi!';
 }
-tick();setInterval(tick,1000);
+/* chạy đúng mép từng giây để số không nhảy cóc hay đứng hình */
+(function loop(){tick();setTimeout(loop,1000-Date.now()%1000+15)})();
 
 /* ---- album 3D + lưới + xem ảnh ---- */
 var N=11;
